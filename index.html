@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>몽골 탐험 | Монгол Улс — 영원한 푸른 하늘의 나라</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    h1, h2, .serif-title {
+      font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+    }
+    .hero-bg {
+      background: radial-gradient(circle at 75% 30%, rgba(217, 155, 38, 0.22), transparent 55%),
+                  linear-gradient(135deg, #071936 0%, #0d2b5c 52%, #133b7a 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(90deg, #f6d365 0%, #fda085 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pattern-border {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #d99b26 0px,
+        #d99b26 12px,
+        transparent 12px,
+        transparent 18px,
+        #1e40af 18px,
+        #1e40af 30px,
+        transparent 30px,
+        transparent 36px
+      );
+      height: 4px;
+    }
+    .card-hover {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -10px rgba(13, 43, 92, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Pattern Bar -->
+  <div class="pattern-border w-full"></div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-[#0d2b5c] flex items-center justify-center text-amber-400 font-black text-lg shadow">
+          МН
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 tracking-tight text-base sm:text-lg block leading-none" data-i18n="brandName">몽골 MONGOLIA</span>
+          <span class="text-[11px] text-amber-600 font-semibold tracking-wider uppercase" data-i18n="brandSub">영원한 푸른 하늘의 나라</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#why-korea" class="hover:text-[#0d2b5c] transition" data-i18n="navKorea">한국과의 인연</a>
+        <a href="#destinations" class="hover:text-[#0d2b5c] transition" data-i18n="navDestinations">주요 명소</a>
+        <a href="#culture" class="hover:text-[#0d2b5c] transition" data-i18n="navCulture">전통 & 음식</a>
+        <a href="#guide" class="hover:text-[#0d2b5c] transition" data-i18n="navGuide">여행 가이드</a>
+      </nav>
+
+      <!-- Actions: Language Switcher & QR Button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle -->
+        <div class="inline-flex rounded-full bg-slate-100 p-1 border border-slate-200" role="group">
+          <button id="btn-ko" onclick="setLanguage('ko')" class="px-2.5 py-1 rounded-full text-xs font-bold transition bg-[#0d2b5c] text-white shadow-sm">
+            🇰🇷 한국어
+          </button>
+          <button id="btn-mn" onclick="setLanguage('mn')" class="px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            🇲🇳 Монгол
+          </button>
+        </div>
+
+        <!-- QR Share Button -->
+        <button onclick="openQRModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h6v6H3V3zm12 0h6v6h-6V3zM3 15h6v6H3v-6zm13 0h2v2h-2v-2zm3 3h2v3h-3v-2h1v-1zm-3 3h2v1h-2v-1zm3-6h2v2h-2v-2z"/>
+          </svg>
+          <span data-i18n="qrBtn">QR 공유</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-semibold">
+          <span>✈️</span>
+          <span data-i18n="heroBadge">인천에서 직항 3시간 30분 · 무비자 90일 입국</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+          <span data-i18n="heroTitle1">끝없는 초원과 은하수,</span><br/>
+          <span class="gold-gradient" data-i18n="heroTitle2">몽골로 초대합니다</span>
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl" data-i18n="heroDesc">
+          한국인이 몽골을 '솔롱고스(무지개의 나라)'라 부르듯, 몽골과 한국은 오랜 역사와 정서를 공유하는 가장 가까운 이웃입니다. 대자연의 감동과 유목민의 따뜻한 환대를 경험해 보세요.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#destinations" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg transition" data-i18n="heroCta1">
+            추천 명소 둘러보기
+          </a>
+          <button onclick="openQRModal()" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+            <span data-i18n="heroCta2">📱 QR 코드로 공유하기</span>
+          </button>
+        </div>
+
+        <!-- Key Stats -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-400" data-i18n="stat1Val">156만 km²</div>
+            <div class="text-xs sm:text-sm text-slate-300" data-i18n="stat1Label">한반도의 약 7.4배 면적</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-400" data-i18n="stat2Val">연 250일+</div>
+            <div class="text-xs sm:text-sm text-slate-300" data-i18n="stat2Label">맑고 푸른 하늘</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-amber-400" data-i18n="stat3Val">3시간 30분</div>
+            <div class="text-xs sm:text-sm text-slate-300" data-i18n="stat3Label">서울–울란바토르 직항</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artistic Ger Illustration Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-xs uppercase tracking-widest text-amber-300 font-bold" data-i18n="cardTag">NOMADIC HERITAGE</span>
+            <span class="text-xs text-slate-300">47.9184° N, 106.9177° E</span>
+          </div>
+
+          <!-- Custom SVG Ger & Night Sky -->
+          <svg viewBox="0 0 400 250" class="w-full h-auto rounded-2xl bg-[#07152b] border border-white/10">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#050e1d"/>
+                <stop offset="65%" stop-color="#0f2952"/>
+                <stop offset="100%" stop-color="#1d447d"/>
+              </linearGradient>
+              <linearGradient id="steppeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f4e3d"/>
+                <stop offset="100%" stop-color="#112e24"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="250" fill="url(#skyGrad)"/>
+            <!-- Stars & Milky Way -->
+            <circle cx="55" cy="40" r="1.5" fill="#fff"/>
+            <circle cx="95" cy="25" r="2" fill="#fde68a"/>
+            <circle cx="145" cy="52" r="1.3" fill="#fff"/>
+            <circle cx="210" cy="28" r="2.2" fill="#fcd34d"/>
+            <circle cx="275" cy="44" r="1.5" fill="#fff"/>
+            <circle cx="330" cy="30" r="1.8" fill="#fde68a"/>
+            <circle cx="360" cy="65" r="1.2" fill="#fff"/>
+            <circle cx="175" cy="75" r="1.4" fill="#fff"/>
+            <!-- Crescent Moon -->
+            <path d="M315 55 A16 16 0 1 0 335 75 A12 12 0 1 1 315 55 Z" fill="#fbbf24"/>
+            <!-- Distant Mountains -->
+            <path d="M0 165 L65 118 L135 152 L215 105 L295 148 L355 120 L400 155 L400 185 L0 185 Z" fill="#133363" opacity="0.85"/>
+            <!-- Rolling Steppe -->
+            <path d="M0 175 Q120 160 240 176 T400 172 L400 250 L0 250 Z" fill="url(#steppeGrad)"/>
+            <!-- Traditional Mongolian Ger -->
+            <g transform="translate(135, 132)">
+              <!-- Roof -->
+              <polygon points="65,8 10,36 120,36" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+              <!-- Toono (Crown) -->
+              <ellipse cx="65" cy="8" rx="14" ry="4" fill="#d97706"/>
+              <!-- Wall -->
+              <rect x="14" y="36" width="102" height="44" rx="2" fill="#f1f5f9"/>
+              <!-- Decorative Blue Band -->
+              <rect x="14" y="42" width="102" height="5" fill="#1d4ed8"/>
+              <!-- Traditional Orange Door -->
+              <rect x="55" y="48" width="20" height="32" rx="2" fill="#ea580c" stroke="#9a3412" stroke-width="1.5"/>
+              <circle cx="71" cy="64" r="1.8" fill="#fde047"/>
+            </g>
+          </svg>
+
+          <div class="mt-4 flex items-center justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium" data-i18n="cardCaption">전통 게르(Гэр)에서 맞이하는 밤하늘의 은하수</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 font-bold">MONGOLIA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Section: Korea & Mongolia Connection -->
+  <section id="why-korea" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amber-600 font-bold text-xs uppercase tracking-widest" data-i18n="koreaSub">KOREA & MONGOLIA</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2" data-i18n="koreaTitle">한국과 몽골, 왜 특별할까요?</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base" data-i18n="koreaDesc">
+          언어의 어순부터 문화적 정서까지 닮은 점이 많은 두 나라, 한국 여행자에게 가장 매력적인 여행지입니다.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-[#0d2b5c] flex items-center justify-center text-2xl mb-4">🌈</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="kCard1Title">솔롱고스 (Солонгос)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="kCard1Desc">
+            몽골어로 한국을 뜻하는 '솔롱고스'는 '무지개가 뜨는 나라'라는 아름다운 의미를 담고 있습니다. 현지인들의 한국에 대한 호감도가 매우 높습니다.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">✈️</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="kCard2Title">가깝고 편리한 접근성</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="kCard2Desc">
+            인천·부산에서 울란바토르까지 직항으로 약 3시간 30분이면 도착하며, 한국 국적자는 최대 90일까지 무비자로 편리하게 여행할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 card-hover">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">🌌</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2" data-i18n="kCard3Title">도심을 벗어난 완벽한 힐링</h3>
+          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="kCard3Desc">
+            빛 공해가 없는 대초원의 전통 게르에서 쏟아지는 별과 은하수를 감상하며 승마 트레킹과 사막 투어를 동시에 즐길 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <section id="destinations" class="py-16 sm:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-amber-600 font-bold text-xs uppercase tracking-widest" data-i18n="destSub">TOP DESTINATIONS</span>
+          <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-1" data-i18n="destTitle">꼭 가봐야 할 몽골 대표 명소</h2>
+        </div>
+
+        <!-- Region Filter -->
+        <div class="flex flex-wrap gap-2" id="region-filters">
+          <button onclick="filterDestinations('all')" data-region="all" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0d2b5c] text-white transition" data-i18n="filterAll">전체</button>
+          <button onclick="filterDestinations('central')" data-region="central" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition" data-i18n="filterCentral">중부 (테를지)</button>
+          <button onclick="filterDestinations('south')" data-region="south" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition" data-i18n="filterSouth">남부 (고비사막)</button>
+          <button onclick="filterDestinations('north')" data-region="north" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition" data-i18n="filterNorth">북부 (홉스골)</button>
+          <button onclick="filterDestinations('west')" data-region="west" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition" data-i18n="filterWest">서부 (알타이)</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="destinations-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture & Cuisine Section -->
+  <section id="culture" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amber-600 font-bold text-xs uppercase tracking-widest" data-i18n="cultSub">CULTURE & CUISINE</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2" data-i18n="cultTitle">유목민의 전통과 대표 음식</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Culture -->
+        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <h3 class="text-xl font-extrabold text-[#0d2b5c] mb-5 flex items-center gap-2">
+            <span>🏹</span> <span data-i18n="cultBox1Title">유네스코 인류무형문화유산 & 축제</span>
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-white rounded-2xl border border-slate-100">
+              <div class="font-bold text-slate-900" data-i18n="cItem1Title">나담 축제 (Наадам · 매년 7월)</div>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="cItem1Desc">씨름(부흐), 활쏘기, 말타기 등 '남자의 세 가지 경기'가 펼쳐지는 몽골 최대의 국가 축제입니다.</p>
+            </div>
+            <div class="p-4 bg-white rounded-2xl border border-slate-100">
+              <div class="font-bold text-slate-900" data-i18n="cItem2Title">마두금 & 흐미 (Морин хуур & Хөөмий)</div>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="cItem2Desc">말 머리 조각이 새겨진 전통 현악기 마두금과 한 사람이 동시에 두 소리를 내는 신비로운 전통 창법입니다.</p>
+            </div>
+            <div class="p-4 bg-white rounded-2xl border border-slate-100">
+              <div class="font-bold text-slate-900" data-i18n="cItem3Title">황금독수리 축제 (Бүргэдийн баяр · 10월)</div>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="cItem3Desc">서부 바양울기 지역에서 카자흐 유목민들이 검독수리와 함께 펼치는 웅장한 사냥 전통 축제입니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food -->
+        <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <h3 class="text-xl font-extrabold text-[#0d2b5c] mb-5 flex items-center gap-2">
+            <span>🍖</span> <span data-i18n="cultBox2Title">몽골에서 꼭 맛봐야 할 전통 음식</span>
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-white rounded-2xl border border-slate-100">
+              <div class="font-bold text-slate-900" data-i18n="fItem1Title">허르헉 (Хорхог)</div>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="fItem1Desc">달군 강돌과 양고기, 채소를 함께 넣어 쪄낸 몽골 대표 귀빈 대접 요리로 담백하고 깊은 풍미가 일품입니다.</p>
+            </div>
+            <div class="p-4 bg-white rounded-2xl border border-slate-100">
+              <div class="font-bold text-slate-900" data-i18n="fItem2Title">보즈 & 호쇼르 (Бууз & Хуушуур)</div>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="fItem2Desc">다진 고기를 듬뿍 넣어 쪄낸 몽골식 만두(보즈)와 바삭하게 튀겨낸 고기 파이(호쇼르)는 한국인 입맛에도 잘 맞습니다.</p>
+            </div>
+            <div class="p-4 bg-white rounded-2xl border border-slate-100">
+              <div class="font-bold text-slate-900" data-i18n="fItem3Title">수태차 & 아롤 (Сүүтэй цай & Ааруул)</div>
+              <p class="text-sm text-slate-600 mt-1" data-i18n="fItem3Desc">우유와 소금을 넣어 끓인 따뜻한 유목민의 차와 영양 가득한 전통 건조 치즈입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Guide & Useful Phrases -->
+  <section id="guide" class="py-16 sm:py-20 bg-[#0d2b5c] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-widest" data-i18n="guideSub">TRAVEL TIPS</span>
+          <h2 class="text-2xl sm:text-4xl font-black" data-i18n="guideTitle">알아두면 좋은 몽골 여행 팁</h2>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-bold text-amber-300 mb-1" data-i18n="tip1Title">☀️ 최적의 여행 시기</div>
+              <p class="text-sm text-slate-200" data-i18n="tip1Desc">6월~9월은 초원이 가장 푸르고 쾌적합니다. 일교차가 크므로 여름에도 경량 패딩이나 바람막이를 꼭 챙기세요.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-bold text-amber-300 mb-1" data-i18n="tip2Title">💱 환전 & 결제</div>
+              <p class="text-sm text-slate-200" data-i18n="tip2Desc">화폐 단위는 투그릭(MNT)입니다. 시내에서는 카드 사용이 편리하며, 지방 투어를 위해 소액 현금을 준비하세요.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-bold text-amber-300 mb-1" data-i18n="tip3Title">🤝 게르 방문 에티켓</div>
+              <p class="text-sm text-slate-200" data-i18n="tip3Desc">게르에 들어갈 때는 문지방을 밟지 않고 넘어가며, 물건이나 차는 오른손이나 두 손으로 공손히 받습니다.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-bold text-amber-300 mb-1" data-i18n="tip4Title">🔌 전압 & 통신</div>
+              <p class="text-sm text-slate-200" data-i18n="tip4Desc">한국과 동일한 220V 콘센트를 사용합니다. 칭기즈칸 공항에서 여행자용 유심(Unitel, Mobicom)을 쉽게 구입할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Korean-Mongolian Mini Phrasebook -->
+        <div class="lg:col-span-6 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <h3 class="text-xl font-black text-[#0d2b5c] mb-1" data-i18n="phraseTitle">🗣️ 한-몽 기본 회화 한마디</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mb-5" data-i18n="phraseSub">현지인에게 건네면 미소를 부르는 간단한 몽골어 표현</p>
+
+          <div class="divide-y divide-slate-100 text-sm">
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-semibold text-slate-700">안녕하세요</span>
+              <div class="text-right">
+                <div class="font-bold text-[#0d2b5c]">Сайн байна уу?</div>
+                <div class="text-xs text-amber-600 font-semibold">샌 배노?</div>
+              </div>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-semibold text-slate-700">감사합니다</span>
+              <div class="text-right">
+                <div class="font-bold text-[#0d2b5c]">Баярлалаа</div>
+                <div class="text-xs text-amber-600 font-semibold">바야를라</div>
+              </div>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-semibold text-slate-700">정말 아름답습니다</span>
+              <div class="text-right">
+                <div class="font-bold text-[#0d2b5c]">Үнэхээр сайхан байна</div>
+                <div class="text-xs text-amber-600 font-semibold">운헤르 새항 밴</div>
+              </div>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-semibold text-slate-700">맛있게 잘 먹었습니다</span>
+              <div class="text-right">
+                <div class="font-bold text-[#0d2b5c]">Сайхан хооллолоо</div>
+                <div class="text-xs text-amber-600 font-semibold">새항 홀롤로</div>
+              </div>
+            </div>
+            <div class="py-3 flex justify-between items-center gap-4">
+              <span class="font-semibold text-slate-700">안녕히 계세요 / 또 만나요</span>
+              <div class="text-right">
+                <div class="font-bold text-[#0d2b5c]">Баяртай</div>
+                <div class="text-xs text-amber-600 font-semibold">바야르태</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <div class="text-white font-bold text-base" data-i18n="footerTitle">몽골 소개 가이드 · Монгол Улсын Танилцуулга</div>
+        <div class="text-xs mt-1" data-i18n="footerSub">한국어(한국) & Монгол хэл(Монгол) 이중 언어 안내 페이지</div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openQRModal()" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition" data-i18n="footerQrBtn">
+          QR 코드 보기 및 다운로드
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Destination Detail Modal -->
+  <div id="dest-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeDestModal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div id="modal-banner" class="h-44 flex items-center justify-center text-6xl relative">
+        <button onclick="closeDestModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <span id="modal-region" class="text-xs font-bold uppercase tracking-wider text-amber-600"></span>
+        <h3 id="modal-title" class="text-2xl font-black text-slate-900 mt-1"></h3>
+        <p id="modal-desc" class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed"></p>
+        <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold text-slate-500 uppercase" data-i18n="modalHighlightLabel">추천 포인트</div>
+          <div id="modal-highlight" class="text-sm font-semibold text-slate-800 mt-1"></div>
+        </div>
+        <button onclick="closeDestModal()" class="mt-6 w-full py-3 rounded-xl bg-[#0d2b5c] hover:bg-blue-900 text-white font-bold text-sm transition" data-i18n="modalClose">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeQRModal()">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl relative">
+      <button onclick="closeQRModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold">✕</button>
+
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 text-2xl mb-3">
+        📱
+      </div>
+      <h3 class="text-xl font-black text-slate-900" data-i18n="qrModalTitle">몽골 소개 페이지 QR 코드</h3>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="qrModalDesc">
+        스마트폰 카메라로 스캔하면 한국어/몽골어 안내 페이지로 바로 연결됩니다.
+      </p>
+
+      <!-- QR Code Canvas Container -->
+      <div class="my-5 flex flex-col items-center justify-center">
+        <div class="p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-inner inline-block">
+          <canvas id="qr-canvas" width="220" height="220" class="block rounded-lg"></canvas>
+        </div>
+      </div>
+
+      <!-- Editable URL Input so user can paste their hosted link anytime -->
+      <div class="text-left mb-4">
+        <label for="qr-url-input" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="qrInputLabel">
+          연결할 웹사이트 주소 (URL 수정 시 QR 자동 변경)
+        </label>
+        <input
+          id="qr-url-input"
+          type="text"
+          oninput="updateQRFromInput()"
+          class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl text-slate-800 focus:outline-none focus:border-[#0d2b5c]"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="copyShareUrl()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition" data-i18n="qrCopyBtn">
+          링크 복사
+        </button>
+        <button onclick="downloadQRImage()" class="py-2.5 px-4 rounded-xl bg-[#0d2b5c] hover:bg-blue-900 text-white font-bold text-xs sm:text-sm transition" data-i18n="qrDownloadBtn">
+          QR 이미지 저장 (PNG)
+        </button>
+      </div>
+      <div id="copy-toast" class="text-xs text-emerald-600 font-bold mt-2 h-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 100% SELF-CONTAINED QR CODE GENERATOR (Zero external libraries required)
+    // Supports standard Byte-mode UTF-8 encoding, Version 1-10 auto-sizing,
+    // Reed-Solomon Error Correction (Level L), and optimal mask selection.
+    // =========================================================================
+    const StandaloneQR = (() => {
+      const EXP = new Array(256);
+      const LOG = new Array(256);
+      for (let i = 0; i < 8; i++) EXP[i] = 1 << i;
+      for (let i = 8; i < 256; i++) {
+        EXP[i] = EXP[i - 4] ^ EXP[i - 5] ^ EXP[i - 6] ^ EXP[i - 8];
+      }
+      for (let i = 0; i < 255; i++) LOG[EXP[i]] = i;
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return EXP[(LOG[a] + LOG[b]) % 255];
+      }
+
+      function rsGeneratorPoly(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsComputeEC(data, ecLen) {
+        const gen = rsGeneratorPoly(ecLen);
+        const res = new Array(ecLen).fill(0);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ res[0];
+          res.shift();
+          res.push(0);
+          if (factor !== 0) {
+            for (let j = 0; j < ecLen; j++) {
+              res[j] ^= gfMul(gen[j + 1], factor);
+            }
+          }
+        }
+        return res;
+      }
+
+      // Version table (Level L): [totalCodewords, ecCodewordsPerBlock, numBlocks, alignmentCenters]
+      const VERSIONS = [
+        null,
+        [26, 7, 1, []],
+        [44, 10, 1, [6, 18]],
+        [70, 15, 1, [6, 22]],
+        [100, 20, 1, [6, 26]],
+        [134, 26, 1, [6, 30]],
+        [172, 18, 2, [6, 34]],
+        [196, 20, 2, [6, 22, 38]],
+        [242, 24, 2, [6, 24, 42]],
+        [292, 30, 2, [6, 26, 46]],
+        [346, 18, 4, [6, 28, 50]]
+      ];
+
+      function encodeBytes(str) {
+        const encoder = new TextEncoder();
+        return Array.from(encoder.encode(str));
+      }
+
+      function selectVersion(byteLen) {
+        for (let v = 1; v <= 10; v++) {
+          const [totalCW, ecCW, blocks] = VERSIONS[v];
+          const dataCW = totalCW - ecCW * blocks;
+          const headerBits = v <= 9 ? 12 : 20;
+          const capacityBytes = Math.floor((dataCW * 8 - headerBits) / 8);
+          if (byteLen <= capacityBytes) return v;
+        }
+        return 10;
+      }
+
+      function buildCodewords(bytes, version) {
+        const [totalCW, ecCW, numBlocks] = VERSIONS[version];
+        const totalDataCW = totalCW - ecCW * numBlocks;
+        const maxBytes = totalDataCW - (version <= 9 ? 2 : 3);
+        const clipped = bytes.slice(0, maxBytes);
+
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+        };
+
+        // Byte mode indicator (0100)
+        pushBits(0b0100, 4);
+        pushBits(clipped.length, version <= 9 ? 8 : 16);
+        for (const b of clipped) pushBits(b, 8);
+
+        // Terminator
+        const maxBits = totalDataCW * 8;
+        const termLen = Math.min(4, maxBits - bits.length);
+        pushBits(0, termLen);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byte = 0;
+          for (let b = 0; b < 8; b++) byte = (byte << 1) | bits[i + b];
+          dataCW.push(byte);
+        }
+
+        const pads = [0xec, 0x11];
+        let pIdx = 0;
+        while (dataCW.length < totalDataCW) {
+          dataCW.push(pads[pIdx % 2]);
+          pIdx++;
+        }
+
+        // Split into blocks
+        const shortBlockLen = Math.floor(totalDataCW / numBlocks);
+        const longBlocks = totalDataCW % numBlocks;
+        const dataBlocks = [];
+        const ecBlocks = [];
+        let offset = 0;
+
+        for (let b = 0; b < numBlocks; b++) {
+          const len = shortBlockLen + (b >= numBlocks - longBlocks ? 1 : 0);
+          const block = dataCW.slice(offset, offset + len);
+          offset += len;
+          dataBlocks.push(block);
+          ecBlocks.push(rsComputeEC(block, ecCW));
+        }
+
+        const result = [];
+        const maxDataLen = shortBlockLen + (longBlocks > 0 ? 1 : 0);
+        for (let i = 0; i < maxDataLen; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            if (i < dataBlocks[b].length) result.push(dataBlocks[b][i]);
+          }
+        }
+        for (let i = 0; i < ecCW; i++) {
+          for (let b = 0; b < numBlocks; b++) {
+            result.push(ecBlocks[b][i]);
+          }
+        }
+        return result;
+      }
+
+      function createMatrix(version) {
+        const size = version * 4 + 17;
+        const modules = Array.from({ length: size }, () => new Array(size).fill(null));
+        const isFunction = Array.from({ length: size }, () => new Array(size).fill(false));
+
+        const setFunc = (r, c, val) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) {
+            modules[r][c] = val ? 1 : 0;
+            isFunction[r][c] = true;
+          }
+        };
+
+        const drawFinder = (row, col) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              setFunc(row + r, col + c, inOuter && (onBorder || inInner));
+            }
+          }
+        };
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        // Alignment patterns
+        const centers = VERSIONS[version][3];
+        for (let i = 0; i < centers.length; i++) {
+          for (let j = 0; j < centers.length; j++) {
+            const r = centers[i];
+            const c = centers[j];
+            if (isFunction[r][c]) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+                setFunc(r + dr, c + dc, dark);
+              }
+            }
+          }
+        }
+
+        // Reserve format info & dark module
+        for (let i = 0; i < 9; i++) {
+          if (!isFunction[8][i]) setFunc(8, i, false);
+          if (!isFunction[i][8]) setFunc(i, 8, false);
+        }
+        for (let i = 0; i < 8; i++) {
+          setFunc(8, size - 1 - i, false);
+          setFunc(size - 1 - i, 8, false);
+        }
+        setFunc(size - 8, 8, true);
+
+        // Version info (v >= 7)
+        if (version >= 7) {
+          let rem = version;
+          for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1f25);
+          const bits = (version << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const bit = ((bits >> i) & 1) === 1;
+            const a = size - 11 + (i % 3);
+            const b = Math.floor(i / 3);
+            setFunc(a, b, bit);
+            setFunc(b, a, bit);
+          }
+        }
+
+        return { size, modules, isFunction };
+      }
+
+      function placeData(matrix, codewords) {
+        const { size, modules, isFunction } = matrix;
+        const bits = [];
+        for (const cw of codewords) {
+          for (let b = 7; b >= 0; b--) bits.push((cw >> b) & 1);
+        }
+
+        let bitIdx = 0;
+        let upward = true;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = upward ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunction[r][c]) {
+                modules[r][c] = bitIdx < bits.length ? bits[bitIdx++] : 0;
+              }
+            }
+          }
+          upward = !upward;
+        }
+      }
+
+      function applyFormatAndMask(matrix, maskPattern) {
+        const { size, modules, isFunction } = matrix;
+        const maskCond = (r, c) => {
+          switch (maskPattern) {
+            case 0: return (r + c) % 2 === 0;
+            case 1: return r % 2 === 0;
+            case 2: return c % 3 === 0;
+            case 3: return (r + c) % 3 === 0;
+            case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+            case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+            case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+            case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          }
+        };
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFunction[r][c] && maskCond(r, c)) {
+              modules[r][c] ^= 1;
+            }
+          }
+        }
+
+        // Format bits for Error Correction Level L (01) + maskPattern
+        const data = (0b01 << 3) | maskPattern;
+        let rem = data;
+        for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+        const fmt = ((data << 10) | rem) ^ 0x5412;
+
+        const fmtCoords1 = [
+          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        for (let i = 0; i < 15; i++) {
+          const bit = (fmt >> i) & 1;
+          const [r1, c1] = fmtCoords1[i];
+          modules[r1][c1] = bit;
+          if (i < 8) {
+            modules[8][size - 1 - i] = bit;
+          } else {
+            modules[size - 15 + i][8] = bit;
+          }
+        }
+      }
+
+      function renderToCanvas(canvas, text) {
+        const bytes = encodeBytes(text || "https://mongolia.travel");
+        const version = selectVersion(bytes.length);
+        const codewords = buildCodewords(bytes, version);
+        const matrix = createMatrix(version);
+        placeData(matrix, codewords);
+        applyFormatAndMask(matrix, 0);
+
+        const { size, modules } = matrix;
+        const quietZone = 4;
+        const totalModules = size + quietZone * 2;
+        const pxSize = 240;
+        const scale = Math.floor(pxSize / totalModules);
+        const finalPx = scale * totalModules;
+
+        canvas.width = finalPx;
+        canvas.height = finalPx;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, finalPx, finalPx);
+
+        ctx.fillStyle = "#071936";
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (modules[r][c] === 1) {
+              ctx.fillRect((c + quietZone) * scale, (r + quietZone) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      return { renderToCanvas };
+    })();
+
+    // =========================================================================
+    // BILINGUAL DATA (KOREAN & MONGOLIAN)
+    // =========================================================================
+    const translations = {
+      ko: {
+        brandName: "몽골 MONGOLIA",
+        brandSub: "영원한 푸른 하늘의 나라",
+        navKorea: "한국과의 인연",
+        navDestinations: "주요 명소",
+        navCulture: "전통 & 음식",
+        navGuide: "여행 가이드",
+        qrBtn: "QR 공유",
+        heroBadge: "인천에서 직항 3시간 30분 · 무비자 90일 입국",
+        heroTitle1: "끝없는 초원과 은하수,",
+        heroTitle2: "몽골로 초대합니다",
+        heroDesc: "한국인이 몽골을 '솔롱고스(무지개의 나라)'라 부르듯, 몽골과 한국은 오랜 역사와 정서를 공유하는 가장 가까운 이웃입니다. 대자연의 감동과 유목민의 따뜻한 환대를 경험해 보세요.",
+        heroCta1: "추천 명소 둘러보기",
+        heroCta2: "📱 QR 코드로 공유하기",
+        stat1Val: "156만 km²",
+        stat1Label: "한반도의 약 7.4배 면적",
+        stat2Val: "연 250일+",
+        stat2Label: "맑고 푸른 하늘",
+        stat3Val: "3시간 30분",
+        stat3Label: "서울–울란바토르 직항",
+        cardTag: "NOMADIC HERITAGE",
+        cardCaption: "전통 게르(Гэр)에서 맞이하는 밤하늘의 은하수",
+        koreaSub: "KOREA & MONGOLIA",
+        koreaTitle: "한국과 몽골, 왜 특별할까요?",
+        koreaDesc: "언어의 어순부터 문화적 정서까지 닮은 점이 많은 두 나라, 한국 여행자에게 가장 매력적인 여행지입니다.",
+        kCard1Title: "솔롱고스 (Солонгос)",
+        kCard1Desc: "몽골어로 한국을 뜻하는 '솔롱고스'는 '무지개가 뜨는 나라'라는 아름다운 의미를 담고 있습니다. 현지인들의 한국에 대한 호감도가 매우 높습니다.",
+        kCard2Title: "가깝고 편리한 접근성",
+        kCard2Desc: "인천·부산에서 울란바토르까지 직항으로 약 3시간 30분이면 도착하며, 한국 국적자는 최대 90일까지 무비자로 편리하게 여행할 수 있습니다.",
+        kCard3Title: "도심을 벗어난 완벽한 힐링",
+        kCard3Desc: "빛 공해가 없는 대초원의 전통 게르에서 쏟아지는 별과 은하수를 감상하며 승마 트레킹과 사막 투어를 동시에 즐길 수 있습니다.",
+        destSub: "TOP DESTINATIONS",
+        destTitle: "꼭 가봐야 할 몽골 대표 명소",
+        filterAll: "전체",
+        filterCentral: "중부 (테를지)",
+        filterSouth: "남부 (고비사막)",
+        filterNorth: "북부 (홉스골)",
+        filterWest: "서부 (알타이)",
+        cultSub: "CULTURE & CUISINE",
+        cultTitle: "유목민의 전통과 대표 음식",
+        cultBox1Title: "유네스코 인류무형문화유산 & 축제",
+        cItem1Title: "나담 축제 (Наадам · 매년 7월)",
+        cItem1Desc: "씨름(부흐), 활쏘기, 말타기 등 '남자의 세 가지 경기'가 펼쳐지는 몽골 최대의 국가 축제입니다.",
+        cItem2Title: "마두금 & 흐미 (Морин хуур & Хөөмий)",
+        cItem2Desc: "말 머리 조각이 새겨진 전통 현악기 마두금과 한 사람이 동시에 두 소리를 내는 신비로운 전통 창법입니다.",
+        cItem3Title: "황금독수리 축제 (Бүргэдийн баяр · 10월)",
+        cItem3Desc: "서부 바양울기 지역에서 카자흐 유목민들이 검독수리와 함께 펼치는 웅장한 사냥 전통 축제입니다.",
+        cultBox2Title: "몽골에서 꼭 맛봐야 할 전통 음식",
+        fItem1Title: "허르헉 (Хорхог)",
+        fItem1Desc: "달군 강돌과 양고기, 채소를 함께 넣어 쪄낸 몽골 대표 귀빈 대접 요리로 담백하고 깊은 풍미가 일품입니다.",
+        fItem2Title: "보즈 & 호쇼르 (Бууз & Хуушуур)",
+        fItem2Desc: "다진 고기를 듬뿍 넣어 쪄낸 몽골식 만두(보즈)와 바삭하게 튀겨낸 고기 파이(호쇼르)는 한국인 입맛에도 잘 맞습니다.",
+        fItem3Title: "수태차 & 아롤 (Сүүтэй цай & Ааруул)",
+        fItem3Desc: "우유와 소금을 넣어 끓인 따뜻한 유목민의 차와 영양 가득한 전통 건조 치즈입니다.",
+        guideSub: "TRAVEL TIPS",
+        guideTitle: "알아두면 좋은 몽골 여행 팁",
+        tip1Title: "☀️ 최적의 여행 시기",
+        tip1Desc: "6월~9월은 초원이 가장 푸르고 쾌적합니다. 일교차가 크므로 여름에도 경량 패딩이나 바람막이를 꼭 챙기세요.",
+        tip2Title: "💱 환전 & 결제",
+        tip2Desc: "화폐 단위는 투그릭(MNT)입니다. 시내에서는 카드 사용이 편리하며, 지방 투어를 위해 소액 현금을 준비하세요.",
+        tip3Title: "🤝 게르 방문 에티켓",
+        tip3Desc: "게르에 들어갈 때는 문지방을 밟지 않고 넘어가며, 물건이나 차는 오른손이나 두 손으로 공손히 받습니다.",
+        tip4Title: "🔌 전압 & 통신",
+        tip4Desc: "한국과 동일한 220V 콘센트를 사용합니다. 칭기즈칸 공항에서 여행자용 유심(Unitel, Mobicom)을 쉽게 구입할 수 있습니다.",
+        phraseTitle: "🗣️ 한-몽 기본 회화 한마디",
+        phraseSub: "현지인에게 건네면 미소를 부르는 간단한 몽골어 표현",
+        footerTitle: "몽골 소개 가이드 · Монгол Улсын Танилцуулга",
+        footerSub: "한국어(한국) & Монгол хэл(Монгол) 이중 언어 안내 페이지",
+        footerQrBtn: "QR 코드 보기 및 다운로드",
+        modalHighlightLabel: "추천 포인트",
+        modalClose: "닫기",
+        qrModalTitle: "몽골 소개 페이지 QR 코드",
+        qrModalDesc: "스마트폰 카메라로 스캔하면 한국어/몽골어 안내 페이지로 바로 연결됩니다.",
+        qrInputLabel: "연결할 웹사이트 주소 (URL 수정 시 QR 자동 변경)",
+        qrCopyBtn: "링크 복사",
+        qrDownloadBtn: "QR 이미지 저장 (PNG)",
+        copiedMsg: "✓ 주소가 클립보드에 복사되었습니다!"
+      },
+      mn: {
+        brandName: "МОНГОЛ УЛС",
+        brandSub: "Мөнх хөх тэнгэрийн орон",
+        navKorea: "Солонгос ба Монгол",
+        navDestinations: "Үзэсгэлэнт газрууд",
+        navCulture: "Өв соёл & Хоол",
+        navGuide: "Аяллын хөтөч",
+        qrBtn: "QR Хуваалцах",
+        heroBadge: "Инчон–Улаанбаатар шууд нислэг 3.5 цаг · 90 хоног визгүй",
+        heroTitle1: "Хязгааргүй тал нутаг, оддын дор,",
+        heroTitle2: "Монгол оронд тавтай морил",
+        heroDesc: "Солонгосчууд манай орныг 'Солонгос (Солонго татсан орон)' хэмээн хүндэтгэн нэрлэдэг шиг хоёр ард түмэн эртнээс гүн бат холбоотой. Онгон дагшин байгаль, нүүдэлчдийн зочломтгой соёлыг мэдрээрэй.",
+        heroCta1: "Онцлох газрууд үзэх",
+        heroCta2: "📱 QR кодоор хуваалцах",
+        stat1Val: "1.56 сая км²",
+        stat1Label: "Солонгосын хойгоос 7.4 дахин том",
+        stat2Val: "Жилд 250+ өдөр",
+        stat2Label: "Цэлмэг хөх тэнгэр",
+        stat3Val: "3 цаг 30 мин",
+        stat3Label: "Сөүл–Улаанбаатар шууд нислэг",
+        cardTag: "НҮҮДЭЛЧДИЙН ӨВ СОЁЛ",
+        cardCaption: "Монгол гэрийн гаднаас харагдах шөнийн тэнгэрийн заадас",
+        koreaSub: "МОНГОЛ БА БНСУ",
+        koreaTitle: "Солонгос зочдод яагаад онцгой вэ?",
+        koreaDesc: "Хэлний өгүүлбэрийн бүтцээс эхлээд соёл, сэтгэлгээний хувьд ижил төстэй хоёр орны хамгийн ойр дотно аяллын чиглэл.",
+        kCard1Title: "Солонгос ба Монголын түүхэн холбоо",
+        kCard1Desc: "Хоёр улсын ард түмэн эртнээс түүх, соёлын гүн хэлхээ холбоотой бөгөөд монголчууд солонгос зочдыг халуун дотноор угтан авдаг.",
+        kCard2Title: "Ойр бөгөөд визгүй зорчих боломж",
+        kCard2Desc: "Инчон болон Пусан хотоос Улаанбаатар руу 3.5 цаг шууд нисэж ирэх бөгөөд БНСУ-ын иргэд 90 хоног визгүй зорчино.",
+        kCard3Title: "Хотын дуу чимээнээс ангид амралт",
+        kCard3Desc: "Гэрлийн бохирдолгүй хээр талд монгол гэрт тухлан, тэнгэрийн заадас харж, морь унан, говь цөлөөр аялах боломжтой.",
+        destSub: "ОНЦЛОХ ЧИГЛЭЛҮҮД",
+        destTitle: "Монголд заавал үзэх үзэсгэлэнт газрууд",
+        filterAll: "Бүгд",
+        filterCentral: "Төв (Тэрэлж)",
+        filterSouth: "Өмнөд (Говь)",
+        filterNorth: "Хойд (Хөвсгөл)",
+        filterWest: "Баруун (Алтай)",
+        cultSub: "ӨВ СОЁЛ & ХООЛ",
+        cultTitle: "Нүүдэлчдийн уламжлал ба үндэсний хоол",
+        cultBox1Title: "ЮНЕСКО-гийн өв ба Үндэсний баяр",
+        cItem1Title: "Үндэсний их баяр наадам (Жил бүрийн 7-р сар)",
+        cItem1Desc: "Хүчит бөх, хурдан морь, сур харваа хэмээх Эрийн гурван наадам өргөн дэлгэр болдог Монголын хамгийн том баяр.",
+        cItem2Title: "Морин хуур ба Хөөмий",
+        cItem2Desc: "Морины толгой сийлбэртэй үндэсний хөгжим морин хуур болон нэг хүн зэрэг хоёр өнгө гаргадаг гайхамшигт хөөмийн урлаг.",
+        cItem3Title: "Бүргэдийн баяр (10-р сар)",
+        cItem3Desc: "Баян-Өлгий аймагт казах түмний цармын бүргэдээр ан хийх эртний уламжлалыг харуулдаг сүр жавхлант баяр.",
+        cultBox2Title: "Заавал амталж үзэх монгол хоол",
+        fItem1Title: "Хорхог",
+        fItem1Desc: "Улайсгасан чулуугаар битүү жигнэж болгодог хүндэтгэлийн зоог бөгөөд шүүслэг, өвөрмөц сайхан амттай.",
+        fItem2Title: "Бууз ба Хуушуур",
+        fItem2Desc: "Шинэ махаар амталж жигнэсэн бууз болон шаржигнуур хуушуур нь солонгос зочдын хамгийн дуртай хоол юм.",
+        fItem3Title: "Сүүтэй цай ба Ааруул",
+        fItem3Desc: "Сүү, давс хийж чанасан халуун сүүтэй цай болон амин дэмээр баялаг уламжлалт цагаан идээ.",
+        guideSub: "АЯЛЛЫН ЗӨВЛӨГӨӨ",
+        guideTitle: "Монголд аялахад хэрэгтэй зөвлөмж",
+        tip1Title: "☀️ Аялахад тохиромжтой улирал",
+        tip1Desc: "6–9 дүгээр сард байгаль хамгийн үзэсгэлэнтэй байдаг. Өдөр шөнийн температурын зөрүү их тул дулаан хувцас авч яваарай.",
+        tip2Title: "💱 Валют ба Төлбөр",
+        tip2Desc: "Үндэсний мөнгөн тэмдэгт нь Төгрөг (MNT). Хотод карт өргөн хэрэглэдэг ч хөдөө орон нутагт бэлэн мөнгө хэрэгтэй.",
+        tip3Title: "🤝 Монгол гэрийн ёс заншил",
+        tip3Desc: "Гэрт орохдоо босгон дээр гишгэлгүй алхаж ордог бөгөөд цай, идээг баруун гараар эсвэл хоёр гараар тосож авна.",
+        tip4Title: "🔌 Цахилгаан ба Харилцаа холбоо",
+        tip4Desc: "Солонгостой ижил 220V залгуур ашигладаг. Чингис хаан нисэх буудлаас жуулчны сим карт (Unitel, Mobicom) авах боломжтой.",
+        phraseTitle: "🗣️ Солонгос – Монгол ярианы дэвтэр",
+        phraseSub: "Нутгийн иргэдтэй мэндлэхэд хэрэг болох энгийн хэллэгүүд",
+        footerTitle: "Монгол Улсын Танилцуулга · 몽골 소개 가이드",
+        footerSub: "Монгол хэл & 한국어 (Солонгос хэл) хос хэлний танилцуулга",
+        footerQrBtn: "QR код харах ба татах",
+        modalHighlightLabel: "Онцлох зүйл",
+        modalClose: "Хаах",
+        qrModalTitle: "Танилцуулга хуудасны QR код",
+        qrModalDesc: "Утасны камераар уншуулахад Солонгос/Монгол танилцуулга шууд нээгдэнэ.",
+        qrInputLabel: "Холбох веб хаяг (URL өөрчлөхөд QR автоматаар шинэчлэгдэнэ)",
+        qrCopyBtn: "Холбоос хуулах",
+        qrDownloadBtn: "QR зураг татах (PNG)",
+        copiedMsg: "✓ Холбоос хуулагдлаа!"
+      }
+    };
+
+    const destinationsData = [
+      {
+        id: "terelj",
+        region: "central",
+        icon: "🏔️",
+        bg: "from-emerald-700 to-teal-900",
+        regionLabel: { ko: "중부 · 울란바토르 근교", mn: "Төвийн бүс · Улаанбаатарын орчим" },
+        title: { ko: "테를지 국립공원", mn: "Горхи-Тэрэлжийн байгалийн цогцолборт газар" },
+        desc: {
+          ko: "울란바토르에서 차로 약 1시간 거리에 위치한 대표 휴양지입니다. 거북바위, 아리야발 사원, 초원 승마 체험과 현대식 럭셔리 게르 캠프를 모두 즐길 수 있습니다.",
+          mn: "Улаанбаатараас 1 цаг орчим яваад хүрэх хамгийн алдартай аяллын бүс. Мэлхий хад, Арьяабалын хийд, морин аялал болон тохилог жуулчны баазуудтай."
+        },
+        highlight: {
+          ko: "초원 승마 트레킹 · 별밤 게르 숙박 · 거북바위",
+          mn: "Тал нутгийн морин аялал · Оддын дор гэр амралт · Мэлхий хад"
+        }
+      },
+      {
+        id: "gobi",
+        region: "south",
+        icon: "🐪",
+        bg: "from-amber-600 to-orange-900",
+        regionLabel: { ko: "남부 · 남고비 아이막", mn: "Өмнөд бүс · Өмнөговь" },
+        title: { ko: "고비 사막 & 홍고린 엘스", mn: "Говь цөл ба Хонгорын элс" },
+        desc: {
+          ko: "끝없이 펼쳐진 황금빛 모래언덕 '홍고린 엘스'와 불타는 절벽 '바양작', 한여름에도 얼음이 어는 '욜링암' 협곡까지 다채로운 대자연이 펼쳐집니다.",
+          mn: "Алтан шаргал элсэн манхан Хонгорын элс, үлэг гүрвэлийн өлгий Баянзаг, зун ч мөстэй байдаг Ёлын ам зэрэг гайхамшигт тогтоцтой."
+        },
+        highlight: {
+          ko: "쌍봉낙타 트레킹 · 사막 일몰과 은하수 · 바양작 절벽",
+          mn: "Хоёр бөхт тэмээн аялал · Цөлийн нар жаргах агшин · Баянзаг"
+        }
+      },
+      {
+        id: "khuvsgul",
+        region: "north",
+        icon: "💎",
+        bg: "from-blue-600 to-indigo-950",
+        regionLabel: { ko: "북부 · 홉스골 아이막", mn: "Хойд бүс · Хөвсгөл" },
+        title: { ko: "홉스골 호수 (어머니의 바다)", mn: "Хөвсгөл нуур (Далай ээж)" },
+        desc: {
+          ko: "몽골 담수의 약 70%를 품은 투명하고 거대한 고산 호수입니다. 울창한 침엽수림과 호수가 어우러져 '몽골의 스위스'라 불립니다.",
+          mn: "Монголын цэнгэг усны 70 орчим хувийг эзэлдэг тунгалаг нуур. Ой тайга, сүрлэг уулсаар хүрээлэгдсэн тул 'Монголын Швейцар' гэгддэг."
+        },
+        highlight: {
+          ko: "보트 유람 · 차탕(순록 유목민) 문화 · 호숫가 트레킹",
+          mn: "Усан онгоцны аялал · Цаатан ардын соёл · Нуурын эргийн явган аялал"
+        }
+      },
+      {
+        id: "kharkhorin",
+        region: "central",
+        icon: "🏛️",
+        bg: "from-purple-700 to-slate-900",
+        regionLabel: { ko: "중부 · 오르혼 계곡", mn: "Төвийн бүс · Орхоны хөндий" },
+        title: { ko: "카라코룸 & 에르덴조 사원", mn: "Хархорин ба Эрдэнэзуу хийд" },
+        desc: {
+          ko: "13세기 칭기즈칸이 정한 대몽골제국의 옛 수도이자 유네스코 세계문화유산입니다. 108개의 흰 불탑이 둘러싼 에르덴조 사원이 장관을 이룹니다.",
+          mn: "13-р зууны Их Монгол Улсын эртний нийслэл, ЮНЕСКО-гийн дэлхийн өв. 108 суваргаар хүрээлэгдсэн Эрдэнэзуу хийд энд оршдог."
+        },
+        highlight: {
+          ko: "몽골제국 역사 탐방 · 108 불탑 사원 · 엘승타사르해 미니사막",
+          mn: "Их Монгол Улсын түүх · 108 суваргат хийд · Элсэн тасархай"
+        }
+      },
+      {
+        id: "altai",
+        region: "west",
+        icon: "🦅",
+        bg: "from-cyan-700 to-slate-900",
+        regionLabel: { ko: "서부 · 바양울기", mn: "Баруун бүс · Баян-Өлгий" },
+        title: { ko: "알타이 타ван 보그드 국립공원", mn: "Алтай Таван Богд" },
+        desc: {
+          ko: "만년설이 덮인 4,000m급 설산과 거대한 빙하, 그리고 검독수리와 함께 살아가는 카자흐 유목민의 전통을 만날 수 있는 대자연의 보고입니다.",
+          mn: "Мөнх цаст оргилууд, Потанины мөсөн гол болон бүргэдтэй ан хийдэг казах түмний өвөрмөц уламжлалыг үзэх боломжтой."
+        },
+        highlight: {
+          ko: "설산 & 빙하 트레킹 · 독수리 사냥꾼 체험 · 맑은 고산 호수",
+          mn: "Мөнх цаст уулсын аялал · Бүргэдчидтэй уулзах · Цэнгэг уулын нуурууд"
+        }
+      },
+      {
+        id: "ulaanbaatar",
+        region: "central",
+        icon: "🏙️",
+        bg: "from-sky-700 to-blue-950",
+        regionLabel: { ko: "수도 · 울란바토르", mn: "Нийслэл · Улаанбаатар" },
+        title: { ko: "울란바토르 & 칭기즈칸 광장", mn: "Улаанбаатар ба Чингис хааны талбай" },
+        desc: {
+          ko: "전통 유목 문화와 현대적인 스카이라인이 공존하는 몽골의 수도입니다. 최고급 캐시미어 쇼핑, 전통 공연 관람, 미식 투어를 즐길 수 있습니다.",
+          mn: "Уламжлалт соёл ба орчин үеийн хөгжил хосолсон Монгол Улсын нийслэл. Дэлхийд алдартай ноолуур, үндэсний урлагийн тоглолтыг үзээрэй."
+        },
+        highlight: {
+          ko: "고비 캐시미어 쇼핑 · 간단사원 · 자이승 전망대 야경",
+          mn: "Говь ноолуур · Гандантэгчэнлин хийд · Зайсан толгой"
+        }
+      }
+    ];
+
+    let currentLang = "ko";
+    let currentFilter = "all";
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnKo = document.getElementById("btn-ko");
+      const btnMn = document.getElementById("btn-mn");
+      if (lang === "ko") {
+        btnKo.className = "px-2.5 py-1 rounded-full text-xs font-bold transition bg-[#0d2b5c] text-white shadow-sm";
+        btnMn.className = "px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      } else {
+        btnMn.className = "px-2.5 py-1 rounded-full text-xs font-bold transition bg-[#0d2b5c] text-white shadow-sm";
+        btnKo.className = "px-2.5 py-1 rounded-full text-xs font-bold transition text-slate-600 hover:text-slate-900";
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      renderDestinations();
+    }
+
+    function filterDestinations(region) {
+      currentFilter = region;
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        if (btn.getAttribute("data-region") === region) {
+          btn.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#0d2b5c] text-white transition";
+        } else {
+          btn.className = "filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition";
+        }
+      });
+      renderDestinations();
+    }
+
+    function renderDestinations() {
+      const grid = document.getElementById("destinations-grid");
+      const filtered = currentFilter === "all"
+        ? destinationsData
+        : destinationsData.filter((d) => d.region === currentFilter);
+
+      const moreLabel = currentLang === "ko" ? "자세히 보기 →" : "Дэлгэрэнгүй →";
+
+      grid.innerHTML = filtered.map((item) => `
+        <div onclick="openDestModal('${item.id}')" class="cursor-pointer bg-white rounded-3xl overflow-hidden border border-slate-200 card-hover flex flex-col justify-between">
+          <div>
+            <div class="h-40 bg-gradient-to-br ${item.bg} flex items-center justify-center text-5xl">
+              ${item.icon}
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-amber-600">${item.regionLabel[currentLang]}</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">${item.title[currentLang]}</h3>
+              <p class="text-sm text-slate-600 mt-2 line-clamp-3 leading-relaxed">${item.desc[currentLang]}</p>
+            </div>
+          </div>
+          <div class="px-6 pb-5 pt-2 flex items-center justify-between border-t border-slate-100">
+            <span class="text-xs font-bold text-[#0d2b5c]">${moreLabel}</span>
+            <span class="text-xs text-slate-400">MONGOLIA</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openDestModal(id) {
+      const item = destinationsData.find((d) => d.id === id);
+      if (!item) return;
+
+      const banner = document.getElementById("modal-banner");
+      banner.className = `h-44 bg-gradient-to-br ${item.bg} flex items-center justify-center text-6xl relative`;
+      banner.innerHTML = `${item.icon}<button onclick="closeDestModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center font-bold">✕</button>`;
+
+      document.getElementById("modal-region").textContent = item.regionLabel[currentLang];
+      document.getElementById("modal-title").textContent = item.title[currentLang];
+      document.getElementById("modal-desc").textContent = item.desc[currentLang];
+      document.getElementById("modal-highlight").textContent = item.highlight[currentLang];
+
+      document.getElementById("dest-modal").classList.remove("hidden");
+    }
+
+    function closeDestModal() {
+      document.getElementById("dest-modal").classList.add("hidden");
+    }
+
+    // QR Modal Controls
+    function getDefaultShareUrl() {
+      const href = window.location.href;
+      if (href && href.startsWith("http")) {
+        return href;
+      }
+      return "https://mongolia.travel";
+    }
+
+    function openQRModal() {
+      const input = document.getElementById("qr-url-input");
+      if (!input.value) {
+        input.value = getDefaultShareUrl();
+      }
+      const canvas = document.getElementById("qr-canvas");
+      StandaloneQR.renderToCanvas(canvas, input.value.trim());
+      document.getElementById("copy-toast").textContent = "";
+      document.getElementById("qr-modal").classList.remove("hidden");
+    }
+
+    function updateQRFromInput() {
+      const input = document.getElementById("qr-url-input");
+      const canvas = document.getElementById("qr-canvas");
+      StandaloneQR.renderToCanvas(canvas, input.value.trim() || "https://mongolia.travel");
+    }
+
+    function closeQRModal() {
+      document.getElementById("qr-modal").classList.add("hidden");
+    }
+
+    function copyShareUrl() {
+      const val = document.getElementById("qr-url-input").value.trim();
+      navigator.clipboard.writeText(val).then(() => {
+        document.getElementById("copy-toast").textContent = translations[currentLang].copiedMsg;
+      }).catch(() => {
+        const input = document.getElementById("qr-url-input");
+        input.select();
+        document.execCommand("copy");
+        document.getElementById("copy-toast").textContent = translations[currentLang].copiedMsg;
+      });
+    }
+
+    function downloadQRImage() {
+      const canvas = document.getElementById("qr-canvas");
+      const link = document.createElement("a");
+      link.download = "mongolia_guide_qr.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    // Initial render
+    renderDestinations();
+  </script>
+</body>
+</html>
